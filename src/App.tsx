@@ -8,6 +8,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 
 export function App() {
@@ -41,6 +42,8 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage onBookClick={handleOpenBookModal} />} />
             <Route path="/shop" element={<ShopPage />} />
+            <Route path="/shop/:slug" element={<ProductDetailPage />} />
+            <Route path="/product/:slug" element={<ProductDetailPage />} />
             <Route path="/services" element={<ServiceDetailPage onBookClick={handleOpenBookModal} />} />
             <Route path="/services/:slug" element={<ServiceDetailPage onBookClick={handleOpenBookModal} />} />
           </Routes>

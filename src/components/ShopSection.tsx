@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
 import { productsData, productCategories } from '../data/products';
 import type { Product } from '../data/products';
-import { ProductDetailModal } from './ProductDetailModal';
 import { getProductWhatsAppUrl } from '../data/config';
 
 interface ShopSectionProps {
@@ -13,7 +12,6 @@ interface ShopSectionProps {
 
 export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = false }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
 
   // Specific 4 featured products for homepage spotlight
   const homepageFeaturedIds = [
@@ -92,9 +90,9 @@ export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = fa
               className="group flex flex-col justify-between rounded-2xl sm:rounded-3xl overflow-hidden bg-softCream border border-secondaryPurple/40 shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-500 glass-card-hover"
             >
               {/* Product Visual Container */}
-              <div
-                onClick={() => setActiveProduct(product)}
-                className="relative aspect-[4/5] w-full overflow-hidden bg-warmBeige cursor-pointer"
+              <Link
+                to={`/shop/${product.slug}`}
+                className="relative aspect-[4/5] w-full overflow-hidden bg-warmBeige cursor-pointer block"
               >
                 <img
                   src={product.image}
@@ -113,22 +111,26 @@ export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = fa
                 {/* Hover Quick Action Badge for Desktop */}
                 <div className="absolute inset-0 hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-brandText/15 backdrop-blur-[2px]">
                   <span className="px-3.5 py-1.5 rounded-full bg-softCream text-xs font-semibold uppercase tracking-wider text-brandText shadow-lg flex items-center gap-1.5">
-                    <span>Quick View</span>
+                    <span>View Product</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
-              </div>
+              </Link>
 
               {/* Product Info - Compact White Box */}
               <div className="p-2.5 sm:p-4.5 flex flex-col justify-between flex-1 space-y-2 sm:space-y-2.5">
                 <div className="space-y-0.5 sm:space-y-1">
-                  <h3
-                    onClick={() => setActiveProduct(product)}
-                    className="font-editorial text-sm sm:text-xl text-brandText font-normal cursor-pointer hover:text-mutedPurple transition-colors leading-snug truncate"
-                    title={product.name}
+                  <Link
+                    to={`/shop/${product.slug}`}
+                    className="block"
                   >
-                    {product.name}
-                  </h3>
+                    <h3
+                      className="font-editorial text-sm sm:text-xl text-brandText font-normal cursor-pointer hover:text-mutedPurple transition-colors leading-snug truncate"
+                      title={product.name}
+                    >
+                      {product.name}
+                    </h3>
+                  </Link>
 
                   {product.price && (
                     <div className="font-editorial text-base sm:text-2xl font-semibold text-brandText leading-tight">
@@ -176,12 +178,6 @@ export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = fa
         )}
 
       </div>
-
-      {/* Product Detail Modal */}
-      <ProductDetailModal
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
-      />
     </section>
   );
 };
