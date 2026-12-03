@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Sparkles } from 'lucide-react';
-import { eventGalleryPhotos, type EventGalleryPhoto } from '../data/events';
+import { MessageCircle, X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { eventGalleryPhotos } from '../data/events';
 import { getEventWhatsAppUrl } from '../data/config';
 
 interface CorporateEventsSectionProps {
@@ -9,7 +9,20 @@ interface CorporateEventsSectionProps {
 }
 
 export const CorporateEventsSection: React.FC<CorporateEventsSectionProps> = () => {
-  const [selectedPhoto, setSelectedPhoto] = useState<EventGalleryPhoto | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedPhoto = selectedIndex !== null ? eventGalleryPhotos[selectedIndex] : null;
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (selectedIndex === null) return;
+    setSelectedIndex((selectedIndex - 1 + eventGalleryPhotos.length) % eventGalleryPhotos.length);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (selectedIndex === null) return;
+    setSelectedIndex((selectedIndex + 1) % eventGalleryPhotos.length);
+  };
 
   return (
     <section id="events" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden bg-warmBeige/40 border-t border-secondaryPurple/25">
@@ -36,22 +49,22 @@ export const CorporateEventsSection: React.FC<CorporateEventsSectionProps> = () 
           </p>
         </div>
 
-        {/* ================= 2. Photo Gallery Grid (Clean 2x2 Grid on Mobile, 4-col on Desktop) ================= */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+        {/* ================= 2. Photo Gallery Grid (2-col Mobile, 3-col Desktop) ================= */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
           {eventGalleryPhotos.map((photo, idx) => (
             <motion.div
               key={photo.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onClick={() => setSelectedPhoto(photo)}
+              transition={{ duration: 0.5, delay: (idx % 3) * 0.1 }}
+              onClick={() => setSelectedIndex(idx)}
               className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-secondaryPurple/35 bg-softCream shadow-md hover:shadow-2xl active:scale-95 transition-all duration-300 cursor-pointer aspect-[3/4]"
             >
               <img
                 src={photo.image}
                 alt={photo.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
             </motion.div>
@@ -84,19 +97,27 @@ export const CorporateEventsSection: React.FC<CorporateEventsSectionProps> = () 
 
       </div>
 
-      {/* ================= Lightbox Modal (Clean Photo Preview) ================= */}
+      {/* ================= Lightbox Modal (Clean Gallery Preview) ================= */}
       <AnimatePresence>
         {selectedPhoto && (
           <div
-            onClick={() => setSelectedPhoto(null)}
+            onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn"
           >
+            <button
+              onClick={handlePrev}
+              className="absolute left-3 sm:left-6 z-20 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-black/95 text-white transition-colors shadow-lg border border-white/20"
+              aria-label="Previous photo"
+            >
+              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+
             <div
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-4xl max-h-[90vh] bg-transparent rounded-2xl overflow-hidden flex flex-col items-center justify-center"
             >
               <button
-                onClick={() => setSelectedPhoto(null)}
+                onClick={() => setSelectedIndex(null)}
                 className="absolute top-3 right-3 z-20 p-2.5 rounded-full bg-black/70 hover:bg-black/95 text-white transition-colors shadow-lg border border-white/20"
                 aria-label="Close image preview"
               >
@@ -109,6 +130,14 @@ export const CorporateEventsSection: React.FC<CorporateEventsSectionProps> = () 
                 className="max-h-[85vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl border border-white/10"
               />
             </div>
+
+            <button
+              onClick={handleNext}
+              className="absolute right-3 sm:right-6 z-20 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-black/95 text-white transition-colors shadow-lg border border-white/20"
+              aria-label="Next photo"
+            >
+              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
           </div>
         )}
       </AnimatePresence>
