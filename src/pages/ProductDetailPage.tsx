@@ -20,12 +20,14 @@ export const ProductDetailPage: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
+  const normalizedSlug = slug?.trim().toLowerCase();
   const product = productsData.find(
-    (p) => p.slug === slug || p.id === slug
+    (p) =>
+      p.slug.toLowerCase() === normalizedSlug ||
+      p.id.toLowerCase() === normalizedSlug
   );
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     if (product) {
       setSelectedImage(product.image);
       document.title = `${product.name} | ${siteConfig.brandName}`;

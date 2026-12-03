@@ -46,6 +46,7 @@ export function App() {
             <Route path="/product/:slug" element={<ProductDetailPage />} />
             <Route path="/services" element={<ServiceDetailPage onBookClick={handleOpenBookModal} />} />
             <Route path="/services/:slug" element={<ServiceDetailPage onBookClick={handleOpenBookModal} />} />
+            <Route path="*" element={<HomePage onBookClick={handleOpenBookModal} />} />
           </Routes>
         </div>
 

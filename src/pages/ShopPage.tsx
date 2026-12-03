@@ -1,14 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, HeartHandshake, Truck } from 'lucide-react';
 import { ShopSection } from '../components/ShopSection';
 import { siteConfig } from '../data/config';
 
 export const ShopPage: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <div className="pt-20 sm:pt-24 min-h-screen bg-grain">
       {/* Editorial Header */}
