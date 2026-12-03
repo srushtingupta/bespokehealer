@@ -97,16 +97,25 @@ export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = fa
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
+                  className={`w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out ${
+                    product.availability === 'Out of Stock' ? 'opacity-75 grayscale-[25%]' : ''
+                  }`}
                 />
                 
                 {/* Overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-warmBeige/40 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
 
                 {/* Subcategory Pill */}
-                <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider text-brandText border border-secondaryPurple/30 shadow-sm truncate max-w-[85%]">
+                <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider text-brandText border border-secondaryPurple/30 shadow-sm truncate max-w-[65%]">
                   {product.categoryLabel}
                 </span>
+
+                {/* Sold Out Badge */}
+                {product.availability === 'Out of Stock' && (
+                  <span className="absolute top-2 right-2 sm:top-3 sm:right-3 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-rose-600 text-white text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider shadow-sm">
+                    Sold Out
+                  </span>
+                )}
 
                 {/* Hover Quick Action Badge for Desktop */}
                 <div className="absolute inset-0 hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-brandText/15 backdrop-blur-[2px]">
@@ -148,15 +157,21 @@ export const ShopSection: React.FC<ShopSectionProps> = ({ isFullCatalogPage = fa
 
                 {/* Card Action Row */}
                 <div className="pt-1.5 sm:pt-2 border-t border-secondaryPurple/25">
-                  <a
-                    href={getProductWhatsAppUrl(product.name, product.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl sm:rounded-full bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1db954] text-white text-[10px] sm:text-xs font-semibold tracking-normal sm:tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md active:scale-95 flex items-center justify-center gap-1 sm:gap-1.5"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
-                    <span className="truncate">Order on WhatsApp</span>
-                  </a>
+                  {product.availability === 'Out of Stock' ? (
+                    <div className="w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl sm:rounded-full bg-stone-200 text-stone-500 text-[10px] sm:text-xs font-semibold tracking-normal sm:tracking-wider uppercase flex items-center justify-center cursor-not-allowed">
+                      <span className="truncate">Sold Out</span>
+                    </div>
+                  ) : (
+                    <a
+                      href={getProductWhatsAppUrl(product.name, product.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl sm:rounded-full bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1db954] text-white text-[10px] sm:text-xs font-semibold tracking-normal sm:tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md active:scale-95 flex items-center justify-center gap-1 sm:gap-1.5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" />
+                      <span className="truncate">Order on WhatsApp</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

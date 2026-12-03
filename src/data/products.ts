@@ -10,7 +10,7 @@ export interface Product {
   shortDescription: string;
   description: string;
   price?: string;
-  availability: 'In Stock' | 'Pre-order' | 'Handcrafted Upon Request';
+  availability: 'In Stock' | 'Pre-order' | 'Handcrafted Upon Request' | 'Out of Stock';
   featured: boolean;
   whatsappMessage?: string;
 }
@@ -332,7 +332,7 @@ export const productsData: Product[] = [
     shortDescription: "Amethyst (250gms)",
     description: "Amethyst (250gms)",
     price: "1375/- (250gms)",
-    availability: "In Stock",
+    availability: "Out of Stock",
     featured: true,
     whatsappMessage: "Hi Dr. Srushti 👋 I would like to order the Amethyst 1375/- (250gms). Please share order and delivery details."
   },

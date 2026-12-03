@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
   Truck,
+  XCircle,
 } from 'lucide-react';
 import { productsData } from '../data/products';
 import { getProductWhatsAppUrl, siteConfig } from '../data/config';
@@ -159,7 +160,9 @@ export const ProductDetailPage: React.FC = () => {
               <img
                 src={selectedImage || product.image}
                 alt={product.name}
-                className="w-full h-full object-cover object-center"
+                className={`w-full h-full object-cover object-center ${
+                  product.availability === 'Out of Stock' ? 'opacity-80 grayscale-[20%]' : ''
+                }`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
               <div className="absolute top-4 left-4">
@@ -167,6 +170,13 @@ export const ProductDetailPage: React.FC = () => {
                   {product.categoryLabel}
                 </span>
               </div>
+              {product.availability === 'Out of Stock' && (
+                <div className="absolute top-4 right-4">
+                  <span className="px-3 py-1 rounded-full bg-rose-600 text-white text-[10px] font-semibold uppercase tracking-wider shadow-sm">
+                    Sold Out
+                  </span>
+                </div>
+              )}
             </div>
 
             {galleryImages.length > 1 && (
@@ -216,10 +226,17 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-medium text-emerald-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{product.availability} • Cleansed & Energized</span>
-              </div>
+              {product.availability === 'Out of Stock' ? (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-xs font-medium text-rose-800">
+                  <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>Sold Out • Out of Stock</span>
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-medium text-emerald-800">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{product.availability} • Cleansed & Energized</span>
+                </div>
+              )}
 
               <p className="text-sm sm:text-base text-brandLightText leading-relaxed">
                 {product.shortDescription}
@@ -253,15 +270,26 @@ export const ProductDetailPage: React.FC = () => {
 
             {/* Order & Share CTAs */}
             <div className="pt-5 border-t border-secondaryPurple/25 space-y-3">
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 min-h-[52px] rounded-full bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1db954] text-white text-xs sm:text-sm uppercase font-semibold tracking-wider transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-2.5"
-              >
-                <MessageCircle className="w-5 h-5 fill-current shrink-0" />
-                <span>Order on WhatsApp</span>
-              </a>
+              {product.availability === 'Out of Stock' ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full py-4 min-h-[52px] rounded-full bg-stone-200 text-stone-500 text-xs sm:text-sm uppercase font-semibold tracking-wider flex items-center justify-center gap-2.5 cursor-not-allowed"
+                >
+                  <XCircle className="w-5 h-5 shrink-0" />
+                  <span>Sold Out — Out of Stock</span>
+                </button>
+              ) : (
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 min-h-[52px] rounded-full bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1db954] text-white text-xs sm:text-sm uppercase font-semibold tracking-wider transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-2.5"
+                >
+                  <MessageCircle className="w-5 h-5 fill-current shrink-0" />
+                  <span>Order on WhatsApp</span>
+                </a>
+              )}
 
               <p className="text-[11px] text-center text-brandLightText font-light">
                 Connect directly with {siteConfig.founderName} for custom sizing, intention setting, and dispatch details.
